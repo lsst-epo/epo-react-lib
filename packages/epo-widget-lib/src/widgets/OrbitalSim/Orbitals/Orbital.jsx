@@ -190,6 +190,9 @@ const Orbital = ({
                         fontSize: getLabelSize(zoomMod, defaultZoom)
                       };
 
+  const labelText = translationKey ? t(translationKey) : name || pd;
+  const showLable = !!labelText && (type === "planet" || type === "neo" || active);
+
   return (
     <group rotation={rotation}>
       {/* Orbital Path */}
@@ -209,16 +212,16 @@ const Orbital = ({
           position={point.position}
           onClick={() => selectionCallback(data, "neo")}
         >
-            {(type === "planet" || type === "neo" || active) && (
+            {showLable && (
             <Html>
               {
                 onSelectOrbit ? (
                   <Styled.Label style={{ ...labelStyle, cursor: "pointer" }} onClick={() => onSelectOrbit(data)} role="button">
-                      {translationKey ? t(translationKey) : name || pd}
+                      {labelText}
                   </Styled.Label>
                 ) : (
                   <Styled.Label style={labelStyle}>
-                    {translationKey ? t(translationKey) : name || pd}
+                    {labelText}
                   </Styled.Label>
                 )
               }
