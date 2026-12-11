@@ -1,7 +1,9 @@
-import { FunctionComponent, useEffect } from "react";
+import { FunctionComponent, HTMLProps, useEffect } from "react";
 import { PlotPoint, ScaleFunction } from "@/types/charts";
 import ErrorBar from "./ErrorBar";
 import defaults from "../defaults";
+import { getTriangleVertices } from "../helpers";
+import { PointShape } from "../types";
 
 export interface PointsProps {
   data: Array<PlotPoint>;
@@ -12,6 +14,8 @@ export interface PointsProps {
   onHoverCallback?: (index: number) => void;
   onHoverOutCallback?: () => void;
   onLoadedCallback?: () => void;
+  // "circle" is the default shape
+  shape?: PointShape
 }
 
 const Points: FunctionComponent<PointsProps> = ({
@@ -23,6 +27,7 @@ const Points: FunctionComponent<PointsProps> = ({
   onHoverOutCallback,
   onLoadedCallback,
   className,
+  shape
 }) => {
   useEffect(() => {
     onLoadedCallback && onLoadedCallback();
@@ -36,7 +41,7 @@ const Points: FunctionComponent<PointsProps> = ({
         const {
           stroke,
           fill,
-          radius,
+          radius = defaults.pointRadius,
           x,
           y,
           description,
@@ -59,11 +64,15 @@ const Points: FunctionComponent<PointsProps> = ({
             onMouseLeave={() => onHoverOutCallback && onHoverOutCallback()}
           >
             {error && <ErrorBar {...{ error, xScale, yScale }} />}
-            <circle
-              cursor="pointer"
-              r={radius}
-              {...{ stroke, fill, ...props }}
-            />
+            {shape === "triangle" ? (
+              <polygon cursor="pointer" points={getTriangleVertices(radius).map((vertex) => vertex.join(",")).join(" ")} {...{ stroke, fill, ...props as HTMLProps<SVGPolygonElement> }} />
+            ) : (
+              <circle
+                cursor="pointer"
+                r={radius}
+                {...{ stroke, fill, ...props as HTMLProps<SVGCircleElement> }}
+              />
+            )}
           </g>
         );
       })}

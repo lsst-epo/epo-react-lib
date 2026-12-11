@@ -15,6 +15,7 @@ import {
   ScatterPlotDataset,
 } from "@/types/charts";
 import useAxis from "@/charts/hooks/useAxis";
+import { PointShape } from "@/charts/types";
 import * as Styled from "./styles";
 import defaults from "../defaults";
 import CanvasPoints from "../canvas/Points";
@@ -33,6 +34,7 @@ export interface ScatterPlotProps {
   renderer?: "svg" | "canvas";
   onLoadedCallback?: () => void;
   plotChildren?: PlotChildRenderer;
+  shape?: PointShape;
 }
 
 const Renderers = {
@@ -54,6 +56,7 @@ const ScatterPlot: FunctionComponent<ScatterPlotProps> = ({
   onLoadedCallback,
   renderer = "svg",
   plotChildren,
+  shape
 }) => {
   const [hoveredIndex, setHovered] = useState<number>();
   const { label, points } = data;
@@ -87,6 +90,7 @@ const ScatterPlot: FunctionComponent<ScatterPlotProps> = ({
       data={points}
       onHoverCallback={tooltip ? (i) => setHovered(i) : undefined}
       onHoverOutCallback={tooltip ? () => setHovered(undefined) : undefined}
+      shape={shape}
       {...{ width, height, xScale, yScale, label, onLoadedCallback }}
     />
   );
