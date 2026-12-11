@@ -19,3 +19,8 @@ export const getSvgPoint = (
 
   return [x, y];
 };
+export const getTriangleVertices = (radius: number): Array<Coordinates> => [
+  [0, -radius],
+  [radius + 0.5, radius],
+  [-(radius + 0.5), radius],
+];
