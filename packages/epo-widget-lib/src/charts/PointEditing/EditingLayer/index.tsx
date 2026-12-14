@@ -36,6 +36,8 @@ function EditingLayer<T extends EditablePoint>({
       selectedId={state.selectedId}
       hoveredId={state.hoveredId}
       draggingId={state.draggingId}
+      focusId={state.focusId}
+      onFocused={state.clearFocus}
       isSelectable={state.isSelectable}
       isEditable={state.isEditable}
       onSelect={state.select}

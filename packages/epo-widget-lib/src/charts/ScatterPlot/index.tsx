@@ -30,6 +30,8 @@ export interface ScatterPlotProps {
   className?: string;
   margins?: Partial<ChartMargin>;
   tooltip?: string | ((point: Point) => ReactNode);
+  /** Gap between the active point's center and the tooltip's arrow */
+  tooltipOffset?: number;
   renderer?: "svg" | "canvas";
   onLoadedCallback?: () => void;
   plotChildren?: PlotChildRenderer;
@@ -51,6 +53,7 @@ const ScatterPlot: FunctionComponent<ScatterPlotProps> = ({
   activePointId,
   margins: customMargins,
   tooltip,
+  tooltipOffset = defaults.pointRadius,
   onLoadedCallback,
   renderer = "svg",
   plotChildren,
@@ -149,7 +152,7 @@ const ScatterPlot: FunctionComponent<ScatterPlotProps> = ({
           x={activePoint ? xScale(activePoint.x) : undefined}
           y={activePoint ? yScale(activePoint.y) : undefined}
           visible={!!activePoint}
-          offset={defaults.pointRadius}
+          offset={tooltipOffset}
         >
           {activePoint && typeof tooltip === "function" && tooltip(activePoint)}
           {activePoint && typeof tooltip === "string" && tooltip}

@@ -13,6 +13,7 @@ export {
   isNudgeKey,
   isPlotted,
   nudgePoint,
+  roundTo,
   setPointPosition,
 } from "./helpers";
 export type { EditablePointsProps } from "./EditablePoints";

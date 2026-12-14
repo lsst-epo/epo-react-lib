@@ -2,6 +2,8 @@ import {
   FunctionComponent,
   KeyboardEventHandler,
   PointerEventHandler,
+  useEffect,
+  useRef,
 } from "react";
 import PointLabel from "./PointLabel";
 import * as Styled from "./styles";
@@ -18,6 +20,9 @@ export interface PointProps {
   isDimmed?: boolean;
   isHidden?: boolean;
   isInteractive?: boolean;
+  /** Take focus as soon as the point is visible */
+  shouldFocus?: boolean;
+  onFocused?: () => void;
   onClick?: PointerEventHandler<SVGCircleElement>;
   onPointerEnter?: PointerEventHandler<SVGCircleElement>;
   onPointerLeave?: PointerEventHandler<SVGCircleElement>;
@@ -41,13 +46,25 @@ const Point: FunctionComponent<PointProps> = ({
   isDimmed = false,
   isHidden = false,
   isInteractive = false,
+  shouldFocus = false,
+  onFocused,
   ...handlers
 }) => {
+  const ref = useRef<SVGCircleElement>(null);
   const isActive = isSelected || isHovered;
+  const isFocusable = isInteractive && !isHidden;
+
+  useEffect(() => {
+    if (!shouldFocus || !isFocusable) return;
+
+    ref.current?.focus({ preventScroll: true });
+    onFocused?.();
+  }, [shouldFocus, isFocusable]);
 
   return (
     <g role="listitem" transform={`translate(${x},${y})`}>
       <Styled.Point
+        ref={ref}
         r={radius}
         stroke={fill}
         strokeWidth={2}
@@ -55,7 +72,7 @@ const Point: FunctionComponent<PointProps> = ({
         role={isInteractive ? "button" : undefined}
         aria-pressed={isInteractive ? isSelected : undefined}
         aria-label={description}
-        tabIndex={isInteractive && !isHidden ? 0 : undefined}
+        tabIndex={isFocusable ? 0 : undefined}
         data-active={isActive}
         data-dimmed={isDimmed}
         data-hidden={isHidden}

@@ -5,6 +5,7 @@ import {
   findTargetPoint,
   isPlotted,
   nudgePoint,
+  roundTo,
   setPointPosition,
 } from "../helpers";
 import defaults from "../defaults";
@@ -16,6 +17,8 @@ interface UsePointEditingProps<T> extends ValueAccessors {
   /** How far one nudge moves a point on each axis */
   steps: Coordinates;
   onChange?: (points: Array<T>) => void;
+  /** Decimal places a point's values are rounded to */
+  precision?: number;
   /** Only gates the ghost; the caller decides whether to wire up the rest */
   isEditable?: boolean;
 }
@@ -40,23 +43,40 @@ const usePointEditing = <T extends EditablePoint>({
   yValueAccessor,
   steps,
   onChange,
+  precision,
   isEditable = true,
 }: UsePointEditingProps<T>) => {
   const [drag, setDrag] = useState<DragState>();
   /** Where the pointer is, while a point is still waiting to be placed */
   const [ghostPosition, setGhostPosition] = useState<Coordinates>();
+  /**
+   * A point that was just placed or dropped. It had no tab stop while hidden, so it takes focus once
+   * it's drawn again, ready for the arrow keys.
+   */
+  const [focusId, setFocusId] = useState<string>();
   /** Grows while a nudge is held down, so a long press covers more ground */
   const acceleration = useRef(1);
 
   const movePoint = (id: string, [x, y]: Coordinates) =>
     onChange?.(
-      setPointPosition(points, id, x, y, xValueAccessor, yValueAccessor)
+      setPointPosition(
+        points,
+        id,
+        x,
+        y,
+        xValueAccessor,
+        yValueAccessor,
+        precision
+      )
     );
 
-  /** The ghost previews the point `place` moves, so it shows only while that one is unplotted */
+  /** Placing only plots a point; a plotted one moves by dragging or nudging */
   const target = findTargetPoint(points, activePoint, xValueAccessor);
-  const tracksGhost =
-    isEditable && !!target && !isPlotted(target, xValueAccessor, yValueAccessor);
+  const placeable =
+    target && !isPlotted(target, xValueAccessor, yValueAccessor)
+      ? target
+      : undefined;
+  const tracksGhost = isEditable && !!placeable;
 
   return {
     draggingId: drag?.id,
@@ -67,30 +87,48 @@ const usePointEditing = <T extends EditablePoint>({
     /** Where `CursorPoint` goes: the point being dragged, else the ghost of the one to be placed */
     cursorPosition:
       drag?.position ?? (tracksGhost ? ghostPosition : undefined),
+    focusId,
+    requestFocus: ({ id }: T) => setFocusId(id),
+    clearFocus: () => setFocusId(undefined),
     place: (position: Coordinates) => {
-      if (target) movePoint(target.id, position);
+      if (!placeable) return;
+
+      movePoint(placeable.id, position);
+      setFocusId(placeable.id);
     },
     startDrag: ({ id }: T) => setDrag({ id }),
     moveDrag: (position: Coordinates) =>
       setDrag((previous) => previous && { ...previous, position }),
     endDrag: (position: Coordinates) => {
-      if (drag) movePoint(drag.id, position);
+      if (drag) {
+        movePoint(drag.id, position);
+        setFocusId(drag.id);
+      }
 
       setDrag(undefined);
     },
-    cancelDrag: () => setDrag(undefined),
+    cancelDrag: () => {
+      setFocusId(drag?.id);
+      setDrag(undefined);
+    },
     nudge: ({ id }: T, key: string) => {
-      const [xStep, yStep] = steps;
       const factor = acceleration.current;
+      /** Rounded too, so a nudge moves the same distance either way and never rounds to nothing */
+      const toStep = (step: number) =>
+        precision === undefined
+          ? step * factor
+          : Math.max(roundTo(step * factor, precision), 10 ** -precision);
+      const [xStep, yStep] = steps;
 
       onChange?.(
         nudgePoint(
           points,
           id,
           key,
-          [xStep * factor, yStep * factor],
+          [toStep(xStep), toStep(yStep)],
           xValueAccessor,
-          yValueAccessor
+          yValueAccessor,
+          precision
         )
       );
 

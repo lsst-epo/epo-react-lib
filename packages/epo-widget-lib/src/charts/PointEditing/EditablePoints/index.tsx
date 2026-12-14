@@ -24,6 +24,9 @@ export interface EditablePointsProps<T extends EditablePoint> {
   hoveredId?: string;
   /** The point being dragged, which `CursorPoint` draws instead */
   draggingId?: string;
+  /** The point to focus as soon as it's drawn */
+  focusId?: string;
+  onFocused?: () => void;
   isSelectable?: boolean;
   isEditable?: boolean;
   /** What a screenreader says about a point */
@@ -61,6 +64,8 @@ function EditablePoints<T extends EditablePoint>({
   selectedId,
   hoveredId,
   draggingId,
+  focusId,
+  onFocused,
   isSelectable = false,
   isEditable = false,
   describePoint,
@@ -134,6 +139,8 @@ function EditablePoints<T extends EditablePoint>({
             onPointerCancel={isDragging ? onDragCancel : undefined}
             onKeyDown={(event) => handleKeyDown(event, point)}
             onKeyUp={isEditable ? onNudgeEnd : undefined}
+            shouldFocus={id === focusId}
+            {...{ onFocused }}
             {...{ radius, isSelected, isHovered, isInteractive }}
           />
         );
