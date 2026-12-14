@@ -4,7 +4,7 @@ import useInterval from "@/hooks/useInterval";
 import defaults from "../defaults";
 import * as Styled from "./styles";
 
-const SIZE = 80;
+const SIZE = defaults.nudgeSize;
 
 const DIRECTIONS = [
   { key: "ArrowUp", rotation: -90 },
@@ -66,6 +66,8 @@ const Nudge: FunctionComponent<NudgeProps> = ({
             data-direction={key}
             aria-label={t(`chart.nudge.${key}`)}
             onPointerDown={() => press(key)}
+            // Keeps focus on the point, which the arrow keys move
+            onMouseDown={(event) => event.preventDefault()}
             onPointerUp={release}
             onPointerLeave={release}
             onPointerCancel={release}

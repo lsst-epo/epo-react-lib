@@ -78,6 +78,7 @@ export default function InteractiveScatterPlot<
         {...scatterplot}
         {...(pointEditing && {
           tooltip: editing.tooltip ?? scatterplot.tooltip,
+          tooltipOffset: editing.tooltipOffset ?? scatterplot.tooltipOffset,
           activePointId: editing.activeId,
         })}
         {...{ width, height, margins, xAxis: zoomXAxis, yAxis: zoomYAxis }}
@@ -111,8 +112,9 @@ export default function InteractiveScatterPlot<
                 <InteractionSurface
                   area={captureArea}
                   gestureHandlers={isZoomable ? gestureHandlers : undefined}
-                  canPlace={editing.isEditable}
+                  canPlace={editing.tracksGhost}
                   onPlace={editing.place}
+                  onEmptyClick={editing.deselect}
                   onGhostMove={editing.moveGhost}
                   tracksGhost={editing.tracksGhost}
                   {...{ surfaceRef, toDomain }}

@@ -10,6 +10,7 @@ interface UseAxisProps {
   scale?: Scale;
   scaleOptions?: any;
   range: Array<number>;
+  padded?: boolean;
 }
 
 type Axis = [Domain, Array<number>, ScaleFunction];
@@ -31,6 +32,7 @@ const stretchDomain = (domain: Domain, stretch: number): Domain =>
 
 /**
  * Creates an axis with ticks defined by a min, max, and desired step or number of ticks.
+ * Unless `padded` is false, the domain extends half a step past min and max.
  * @returns [domain, ticks, scale]
  */
 const useAxis = ({
@@ -41,6 +43,7 @@ const useAxis = ({
   range,
   scale = "linear",
   scaleOptions,
+  padded = true,
 }: UseAxisProps): Axis => {
   const ticksFromStep =
     typeof configStep === "number"
@@ -54,9 +57,9 @@ const useAxis = ({
       ? adjustStep(start, stop, configStep)
       : tickStep(start, stop, configTicks);
 
-  const halfStep = step / 2;
-
-  const domain = stretchDomain([start, stop], halfStep);
+  const domain = padded
+    ? stretchDomain([start, stop], step / 2)
+    : ([start, stop] as Domain);
 
   return [
     domain,

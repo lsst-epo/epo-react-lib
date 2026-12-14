@@ -41,7 +41,7 @@ const PlotArea: FunctionComponent<PlotAreaProps> = ({
   userHubblePlotCallback,
 }) => {
   const { t } = useTranslation();
-  const { activeId, setActiveId } = useNavigationRailContext();
+  const { activeId, activeSource, setActiveId } = useNavigationRailContext();
   const { createUserHubblePlot } = options ?? {};
   const { isSelectable, isEditable, isZoomable } =
     MODE_CAPABILITIES[getMode(options)];
@@ -81,7 +81,10 @@ const PlotArea: FunctionComponent<PlotAreaProps> = ({
           points: galaxies,
           label: t("hubble_plot.plot.label"),
           nudgeStep: defaults.nudgeStep,
+          precision: 0,
           activePoint: activeGalaxy,
+          focusActivePoint:
+            activeSource === "item" || activeSource === "prevNext",
           color: activeGalaxy?.color,
           isSelectable,
           isEditable,

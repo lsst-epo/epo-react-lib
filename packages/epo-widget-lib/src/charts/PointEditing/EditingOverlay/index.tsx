@@ -47,7 +47,10 @@ function EditingOverlay<T extends EditablePoint>({
         <Nudge
           x={nudgePosition[0]}
           y={nudgePosition[1]}
-          onNudge={(key) => state.nudge(selectedPoint, key)}
+          onNudge={(key) => {
+            state.requestFocus(selectedPoint);
+            state.nudge(selectedPoint, key);
+          }}
           onNudgeEnd={state.endNudge}
         />
       )}
