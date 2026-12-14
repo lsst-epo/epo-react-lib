@@ -47,6 +47,8 @@ export default function InteractiveScatterPlot<
   pointEditing,
 }: Props<T>) {
   const margins = { ...defaults.margins, ...customMargins };
+  const xAxis = { padded: false, ...baseXAxis };
+  const yAxis = { padded: false, ...baseYAxis };
   const { xRange, yRange } = getRanges(width, height, margins);
 
   const {
@@ -61,15 +63,15 @@ export default function InteractiveScatterPlot<
     maxZoom,
     xRange,
     yRange,
-    xAxis: baseXAxis,
-    yAxis: baseYAxis,
+    xAxis,
+    yAxis,
     isEnabled: isZoomable,
   });
 
   const editing = usePointEditingState<T>({
     config: pointEditing,
-    xAxis: baseXAxis,
-    yAxis: baseYAxis,
+    xAxis,
+    yAxis,
   });
 
   return (
