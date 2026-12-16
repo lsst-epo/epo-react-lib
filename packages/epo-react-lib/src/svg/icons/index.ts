@@ -60,6 +60,7 @@ import ShareEmail from "./ShareEmail";
 import ShareFacebook from "./ShareFacebook";
 import ShareToggle from "./ShareToggle";
 import ShareTwitter from "./ShareTwitter";
+import Star from "./Star";
 import Team from "./Team";
 import Temp from "./Temp";
 import Thumbtack from "./Thumbtack";
@@ -134,6 +135,7 @@ const Icons = {
   ShareFacebook,
   ShareToggle,
   ShareTwitter,
+  Star,
   Team,
   Temp,
   Thumbtack,
