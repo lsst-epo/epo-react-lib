@@ -3429,10 +3429,10 @@
   resolved "https://registry.yarnpkg.com/@rtsao/scc/-/scc-1.1.0.tgz#927dd2fae9bc3361403ac2c7a00c32ddce9ad7e8"
   integrity sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==
 
-"@rubin-epo/epo-react-lib@^3.0.4":
-  version "3.0.4"
-  resolved "https://registry.yarnpkg.com/@rubin-epo/epo-react-lib/-/epo-react-lib-3.0.4.tgz#65281789a0b4b311b167b46e4313285b723456d1"
-  integrity sha512-UCSRAUo3JJeQbQp1IxFE876GQEJ07alrrBuCj1MbuYplN3SwG69XdF19LwW/uC6C1i/x26byJNuAi4kndQyEgA==
+"@rubin-epo/epo-react-lib@^3.1.0":
+  version "3.1.0"
+  resolved "https://registry.yarnpkg.com/@rubin-epo/epo-react-lib/-/epo-react-lib-3.1.0.tgz#cc44c3b2c056ba9e0eb16d32b7fc81a0720a0989"
+  integrity sha512-v+W7ZB4ZjZQQTvT41/Gva8soeVNmCPeTVFWdczt4Ti37V0fItsD4pkVWUsE4vwdYkqxz7+o+VIa0n+FoGiUZEQ==
   dependencies:
     "@castiron/style-mixins" "^1.0.6"
     "@headlessui/react" "^2.2.0"
