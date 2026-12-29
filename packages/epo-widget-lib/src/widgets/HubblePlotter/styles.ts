@@ -10,6 +10,7 @@ export const Title = styled.h2`
 
 export const Plot = styled(PlotWrapper)`
   --active-point-scale: ${defaults.activePointScale};
+  --tooltip-padding: 6px 10px;
 `;
 
 export const Loader = styled(BaseLoader)`

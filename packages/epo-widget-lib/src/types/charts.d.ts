@@ -36,6 +36,8 @@ export interface AxisConfig {
   step: number;
   ticks?: number;
   guidelines?: boolean;
+  /** Extend the plotted domain half a step past min and max. Defaults to true. */
+  padded?: boolean;
 }
 
 export interface BaseAxisProps {

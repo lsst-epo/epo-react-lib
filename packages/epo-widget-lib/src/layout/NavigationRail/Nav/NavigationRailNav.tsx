@@ -33,7 +33,7 @@ function NavigationRailNav({ label, className }: Props) {
           {...{ item }}
           showLabel={!hasIcons}
           isActive={item.id === activeId}
-          onSelect={setActiveId}
+          onSelect={(id) => setActiveId(id, "item")}
         />
       ))}
     </Styled.NavigationRail>

@@ -5,5 +5,6 @@ export {
 } from "./NavigationRailContext";
 export type {
   NavigationRailContextValue,
+  NavigationRailSelectSource,
   Props as NavigationRailProviderProps,
 } from "./NavigationRailContext";

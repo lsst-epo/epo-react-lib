@@ -70,9 +70,10 @@ export const getAxisStep = ({ min, max, step, ticks = 5 }: AxisConfig) =>
  * Rewrites an axis so that it covers only the zoomed-in portion of itself,
  * the way d3-zoom's `rescaleX` would.
  *
- * `useAxis` stretches its domain by half a step at each end, so the config
- * returned here is pre-shrunk by the same amount and lands back on the visible
- * domain. That makes this the one piece coupled to `useAxis`'s internals.
+ * Unless the axis sets `padded: false`, `useAxis` stretches its domain by half
+ * a step at each end, so the config returned here is pre-shrunk by the same
+ * amount and lands back on the visible domain. That makes this the one piece
+ * coupled to `useAxis`'s internals.
  *
  * Always call this with the *base* axis: the transform accumulates, the axis
  * must not, or the rounding in `getLinearScale` compounds.
@@ -86,7 +87,8 @@ export const zoomAxis = (
   if (k === 1 && t === 0) return axis;
 
   const step = getAxisStep(axis);
-  const halfStep = step / 2;
+  const padding = axis.padded === false ? 0 : 0.5;
+  const halfStep = step * padding;
   const [d0, d1] = [axis.min - halfStep, axis.max + halfStep];
   const [r0, r1] = range;
 
@@ -95,7 +97,7 @@ export const zoomAxis = (
     d0 + ((pixel - r0) / (r1 - r0)) * (d1 - d0);
 
   const zoomedStep = step / k;
-  const zoomedHalfStep = zoomedStep / 2;
+  const zoomedHalfStep = zoomedStep * padding;
 
   return {
     ...axis,

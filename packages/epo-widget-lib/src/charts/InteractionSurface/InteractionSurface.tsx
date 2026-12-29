@@ -13,6 +13,7 @@ const InteractionSurface: FunctionComponent<InteractionSurfaceProps> = ({
   toDomain,
   canPlace = false,
   onPlace,
+  onEmptyClick,
   tracksGhost = false,
   onGhostMove,
 }) => {
@@ -48,7 +49,11 @@ const InteractionSurface: FunctionComponent<InteractionSurfaceProps> = ({
       onClick={(event) => {
         const point = canPlace ? toChartPoint(event) : undefined;
 
-        if (point && toDomain) onPlace?.(toDomain(point));
+        if (point && toDomain) {
+          onPlace?.(toDomain(point));
+        } else {
+          onEmptyClick?.();
+        }
       }}
     />
   );

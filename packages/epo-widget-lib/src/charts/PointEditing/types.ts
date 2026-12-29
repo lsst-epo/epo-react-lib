@@ -26,6 +26,8 @@ export interface PointEditingConfig<T extends EditablePoint> {
   /** Called with a new array whenever a point is placed, dragged, or nudged */
   onChange?: (points: Array<T>) => void;
   activePoint?: T;
+  /** Focus the active point when it changes, if it's plotted */
+  focusActivePoint?: boolean;
   isSelectable?: boolean;
   isEditable?: boolean;
   onSelectionChange?: (point?: T) => void;
@@ -33,4 +35,6 @@ export interface PointEditingConfig<T extends EditablePoint> {
   radius?: number;
   /** How far one nudge moves a point */
   nudgeStep?: number;
+  /** Decimal places a point's values are rounded to; 0 keeps them whole */
+  precision?: number;
 }

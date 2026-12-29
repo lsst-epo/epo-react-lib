@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { AxisConfig } from "@/types/charts";
 import { EditablePoint, PointEditingConfig } from "../types";
-import { findById } from "../helpers";
+import { findById, isPlotted } from "../helpers";
 import usePointEditing from "./usePointEditing";
+import defaults from "../defaults";
 
 /** How far one nudge moves a point, as a fraction of an axis step */
 const NUDGE_STEP = 0.05;
@@ -62,14 +63,28 @@ const usePointEditingState = <T extends EditablePoint>({
     activePoint: config?.activePoint ?? selectedPoint,
     steps: [xAxis.step * nudgeStep, yAxis.step * nudgeStep],
     onChange: config?.onChange,
+    precision: config?.precision,
     xValueAccessor,
     yValueAccessor,
     isEditable,
   });
 
+  useEffect(() => {
+    const point = config?.activePoint;
+
+    if (
+      config?.focusActivePoint &&
+      point &&
+      isPlotted(point, xValueAccessor, yValueAccessor)
+    ) {
+      editing.requestFocus(point);
+    }
+  }, [activePointId]);
+
   /** The point the tooltip describes: the one under the pointer, else the selected one */
   const activeId = hoveredId ?? selectedId;
   const tooltipPoint = findById(points, activeId);
+  const isNudgeShown = isEditable && !!selectedPoint && !editing.draggingId;
 
   return {
     ...editing,
@@ -81,10 +96,16 @@ const usePointEditingState = <T extends EditablePoint>({
     isEditable,
     select: (point: T) =>
       setSelection(point.id === selectedId ? undefined : point),
+    deselect: () => selectedId && setSelection(undefined),
     /** Non-toggling, so dragging a point can't deselect it */
     focus: (point: T) => point.id !== selectedId && setSelection(point),
     hover: ({ id }: T) => setHoveredId(id),
     hoverOut: () => setHoveredId(undefined),
+    /** Lifts the tooltip clear of the D-pad when it describes the selected point */
+    tooltipOffset:
+      isNudgeShown && activeId === selectedId
+        ? defaults.nudgeSize / 2 + defaults.nudgeTooltipGap
+        : undefined,
     tooltip:
       config?.tooltip && tooltipPoint
         ? () => config.tooltip?.(tooltipPoint)

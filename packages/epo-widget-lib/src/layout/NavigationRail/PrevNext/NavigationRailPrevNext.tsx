@@ -15,13 +15,13 @@ export default function NavigationRailPrevNext({
   const handlePrevious = () => {
     const index = items.findIndex(({ id }) => id === activeId);
     const newIndex = index - 1 < 0 ? 0 : index - 1;
-    setActiveId(items[newIndex].id);
+    setActiveId(items[newIndex].id, "prevNext");
   };
 
   const handleNext = () => {
     const index = items.findIndex(({ id }) => id === activeId);
     const newIndex = index + 1 >= items.length ? items.length - 1 : index + 1;
-    setActiveId(items[newIndex].id);
+    setActiveId(items[newIndex].id, "prevNext");
   };
 
   return (

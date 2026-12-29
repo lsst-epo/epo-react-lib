@@ -43,17 +43,31 @@ export const findTargetPoint = <T extends EditablePoint>(
   );
 };
 
+/** Rounds to a number of decimal places, or leaves the value alone without one */
+export const roundTo = (value: number, precision?: number): number => {
+  if (precision === undefined) return value;
+
+  const factor = 10 ** precision;
+
+  return Math.round(value * factor) / factor;
+};
+
 export const setPointPosition = <T extends EditablePoint>(
   points: Array<T>,
   id: string,
   x: number,
   y: number,
   xValueAccessor: string,
-  yValueAccessor: string
+  yValueAccessor: string,
+  precision?: number
 ): Array<T> =>
   points.map((point) =>
     point.id === id
-      ? { ...point, [xValueAccessor]: x, [yValueAccessor]: y }
+      ? {
+          ...point,
+          [xValueAccessor]: roundTo(x, precision),
+          [yValueAccessor]: roundTo(y, precision),
+        }
       : point
   );
 
@@ -73,7 +87,8 @@ export const nudgePoint = <T extends EditablePoint>(
   key: string,
   [xStep, yStep]: [number, number],
   xValueAccessor: string,
-  yValueAccessor: string
+  yValueAccessor: string,
+  precision?: number
 ): Array<T> => {
   const point = findById(points, id);
   const nudge = NUDGES[key];
@@ -93,6 +108,7 @@ export const nudgePoint = <T extends EditablePoint>(
     x + xDirection * xStep,
     y + yDirection * yStep,
     xValueAccessor,
-    yValueAccessor
+    yValueAccessor,
+    precision
   );
 };

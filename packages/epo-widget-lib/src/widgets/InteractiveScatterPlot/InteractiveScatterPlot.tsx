@@ -47,6 +47,8 @@ export default function InteractiveScatterPlot<
   pointEditing,
 }: Props<T>) {
   const margins = { ...defaults.margins, ...customMargins };
+  const xAxis = { padded: false, ...baseXAxis };
+  const yAxis = { padded: false, ...baseYAxis };
   const { xRange, yRange } = getRanges(width, height, margins);
 
   const {
@@ -61,15 +63,15 @@ export default function InteractiveScatterPlot<
     maxZoom,
     xRange,
     yRange,
-    xAxis: baseXAxis,
-    yAxis: baseYAxis,
+    xAxis,
+    yAxis,
     isEnabled: isZoomable,
   });
 
   const editing = usePointEditingState<T>({
     config: pointEditing,
-    xAxis: baseXAxis,
-    yAxis: baseYAxis,
+    xAxis,
+    yAxis,
   });
 
   return (
@@ -78,6 +80,7 @@ export default function InteractiveScatterPlot<
         {...scatterplot}
         {...(pointEditing && {
           tooltip: editing.tooltip ?? scatterplot.tooltip,
+          tooltipOffset: editing.tooltipOffset ?? scatterplot.tooltipOffset,
           activePointId: editing.activeId,
         })}
         {...{ width, height, margins, xAxis: zoomXAxis, yAxis: zoomYAxis }}
@@ -111,8 +114,9 @@ export default function InteractiveScatterPlot<
                 <InteractionSurface
                   area={captureArea}
                   gestureHandlers={isZoomable ? gestureHandlers : undefined}
-                  canPlace={editing.isEditable}
+                  canPlace={editing.tracksGhost}
                   onPlace={editing.place}
+                  onEmptyClick={editing.deselect}
                   onGhostMove={editing.moveGhost}
                   tracksGhost={editing.tracksGhost}
                   {...{ surfaceRef, toDomain }}

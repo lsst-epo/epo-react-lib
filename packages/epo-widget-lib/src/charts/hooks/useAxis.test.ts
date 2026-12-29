@@ -13,6 +13,11 @@ describe("useAxis", () => {
     expect(domain[0]).toEqual(min - step / 2);
     expect(domain[1]).toEqual(max + step / 2);
   });
+  it("should not stretch the domain when padded is false", () => {
+    const [domain] = useAxis({ min, max, step, range, padded: false });
+
+    expect(domain).toEqual([min, max]);
+  });
   it("should return an array of spaced by the step, if specified", () => {
     const [, ticks] = useAxis({ min, max, step, range });
 

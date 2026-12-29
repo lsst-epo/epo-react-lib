@@ -8,6 +8,7 @@ export const Grid = styled.div`
   grid-template-columns: repeat(3, 1fr);
   width: 100%;
   height: 100%;
+  pointer-events: none;
 `;
 
 export const Arrow = styled.button`
@@ -20,25 +21,34 @@ export const Arrow = styled.button`
   background: var(--white, #fff);
   border: 1px solid var(--neutral70, #555);
   touch-action: none;
+  pointer-events: auto;
 
   &[data-direction="ArrowUp"] {
     grid-area: 1 / 2;
     border-bottom-width: 0;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
   }
 
   &[data-direction="ArrowRight"] {
     grid-area: 2 / 3;
     border-left-width: 0;
+    border-top-right-radius: 1rem;
+    border-bottom-right-radius: 1rem;
   }
 
   &[data-direction="ArrowDown"] {
     grid-area: 3 / 2;
     border-top-width: 0;
+    border-bottom-right-radius: 1rem;
+    border-bottom-left-radius: 1rem;
   }
 
   &[data-direction="ArrowLeft"] {
     grid-area: 2 / 1;
     border-right-width: 0;
+    border-top-left-radius: 1rem;
+    border-bottom-left-radius: 1rem;
   }
 `;
 

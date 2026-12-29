@@ -26,6 +26,8 @@ export interface InteractionSurfaceProps {
   /** Whether a click moves the point being worked on */
   canPlace?: boolean;
   onPlace?: (position: Coordinates) => void;
+  /** A click that doesn't place a point */
+  onEmptyClick?: () => void;
   /** Whether the ghost point follows the pointer, in chart coordinates */
   tracksGhost?: boolean;
   onGhostMove?: (position?: Coordinates) => void;
