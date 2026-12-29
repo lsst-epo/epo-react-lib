@@ -71,7 +71,7 @@ export interface Point {
   y: number;
 }
 
-export interface PlotPoint {
+export interface PlotPoint extends PlotPointShape {
   stroke?: string;
   fill?: string;
   radius?: number;
@@ -84,7 +84,7 @@ export interface PlotPoint {
     y?: ErrorRange;
   };
   description?: string;
-  props?: HTMLProps<SVGCircleElement>;
+  props?: HTMLProps<SVGCircleElement> | HTMLProps<SVGPolygonElement>;
 }
 
 export interface ScatterPlotDataset {

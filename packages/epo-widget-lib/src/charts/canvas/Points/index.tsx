@@ -1,4 +1,6 @@
 import defaults from "@/charts/defaults";
+import { getTriangleVertices } from "@/charts/helpers";
+import { PointShape } from "@/charts/types";
 import { PlotPoint, ScaleFunction } from "@/types/charts";
 import { FunctionComponent, useEffect, useState } from "react";
 
@@ -10,6 +12,7 @@ type Props = {
   yScale: ScaleFunction;
   onLoadedCallback?: () => void;
   label?: string;
+  shape?: PointShape;
 };
 
 const CanvasPoints: FunctionComponent<Props> = ({
@@ -19,8 +22,10 @@ const CanvasPoints: FunctionComponent<Props> = ({
   xScale,
   yScale,
   onLoadedCallback,
+  shape,
 }) => {
   const [pointCount, setPointCount] = useState<number>();
+  const [drawnShape, setDrawnShape] = useState<PointShape>();
   const [renderedPoints, setRenderedPoints] = useState<string>();
 
   useEffect(() => {
@@ -42,8 +47,18 @@ const CanvasPoints: FunctionComponent<Props> = ({
     const cx = xScale(x);
     const cy = yScale(y);
 
+    const r = radius || 6;
+
     context.beginPath();
-    context.arc(cx, cy, radius || 6, 0, 2 * Math.PI);
+    if (shape === "triangle") {
+      getTriangleVertices(r).forEach(([vx, vy], i) =>
+        i === 0
+          ? context.moveTo(cx + vx, cy + vy)
+          : context.lineTo(cx + vx, cy + vy)
+      );
+    } else {
+      context.arc(cx, cy, r, 0, 2 * Math.PI);
+    }
     context.closePath();
 
     context.fillStyle = fill;
@@ -65,7 +80,7 @@ const CanvasPoints: FunctionComponent<Props> = ({
     }
   };
 
-  if (pointCount !== data.length) {
+  if (pointCount !== data.length || drawnShape !== shape) {
     if (renderedPoints) {
       URL.revokeObjectURL(renderedPoints);
     }
@@ -83,6 +98,7 @@ const CanvasPoints: FunctionComponent<Props> = ({
         if (blob) {
           setRenderedPoints(URL.createObjectURL(blob));
           setPointCount(data.length);
+          setDrawnShape(shape);
           onLoadedCallback && onLoadedCallback();
         }
       });

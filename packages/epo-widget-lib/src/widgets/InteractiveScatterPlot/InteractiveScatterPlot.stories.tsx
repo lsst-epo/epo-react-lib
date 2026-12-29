@@ -66,6 +66,7 @@ Primary.args = {
       </div>
     ),
     margins: { left: 40, bottom: 20, top: 0, right: 0 },
+    shape: "circle"
   },
 };
 

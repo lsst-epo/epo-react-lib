@@ -6,3 +6,5 @@ export interface Box {
   width: number;
   height: number;
 }
+
+export type PointShape = "circle" | "triangle";
